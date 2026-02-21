@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Check 2026</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --yes-btn: #22c55e;
+            --no-btn: #ef4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .vibe-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+
+        .vibe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .options {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .yes-btn { background-color: var(--yes-btn); color: white; }
+        .no-btn { background-color: var(--no-btn); color: white; }
+        
+        button:hover { opacity: 0.8; transform: scale(1.05); }
+
+        .response {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            font-style: italic;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        #friend-btn {
+            display: block;
+            width: 100%;
+            margin: 40px 0;
+            padding: 20px;
+            background: var(--accent-color);
+            font-size: 1.3rem;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Vibe check with me ⚡</h1>
+
+        <div class="vibe-card">
+            <span class="question">What do you do after waking up? Seeing phone... Studying... Sleeping back?</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'Yeah you matched my first vibe 📱')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'Congratulations, you are a normal person 🚶')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">Worried about future but still watching reels?</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'Yes fun will never stop (congratulations your vibe check ✅)')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'Good tho, productive people 📈')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">I have lots of study tension, and because of tension I don't study...</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'Vibe ✅')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'Good productivity! ✨')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">Sometimes I feel like I don't belong to this world 🌎</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'Brooo your thoughts are like mine 👽')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'Go to hell (just kidding!) 💀')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">Some weird thoughts/delulu on top: like in future I will help people?</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'I thought it in past, now I belong to that poor person 🤣')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'I definitely help poor people ❤️')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">My screen time is more than my study time?</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'The truth hurts 📉')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'Academic weapon! 📚')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">During study time I sleep, during sleep I study in dreams?</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'Truee! How did you find out? 😴')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'No, absolutely not.')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="vibe-card">
+            <span class="question">I give attitude like my father is the richest person in the world?</span>
+            <div class="options">
+                <button class="yes-btn" onclick="showResp(this, 'Yess ✨')">Yess</button>
+                <button class="no-btn" onclick="showResp(this, 'Nooo')">Noo</button>
+            </div>
+            <div class="response"></div>
+        </div>
+
+        <div class="footer-text">
+            <p>I say no one deserves me because no one wants me 🤧</p>
+            <p>People think it's attitude, no guys, it's a reality check ✅</p>
+            <p>Don't mind me, I don't get hurt or take revenge because I don't even remember what I ate for breakfast... how can I remember your words?</p>
+        </div>
+
+        <button id="friend-btn" onclick="matchVibe()">Vibe matched, be my friend?</button>
+    </div>
+
+    <script>
+        function showResp(btn, text) {
+            const card = btn.closest('.vibe-card');
+            const respDiv = card.querySelector('.response');
+            respDiv.innerText = text;
+            respDiv.style.display = 'block';
+            
+            // Highlight the selection
+            const buttons = card.querySelectorAll('button');
+            buttons.forEach(b => b.style.opacity = '0.3');
+            btn.style.opacity = '1';
+        }
+
+        function matchVibe() {
+            alert("Vibe Check Passed! 🤝 Besties now.");
+            document.getElementById('friend-btn').innerText = " myy bestieee⏳";
+        }
+    </script>
+</body>
+</html>
